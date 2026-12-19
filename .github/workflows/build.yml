@@ -1,0 +1,44 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip project
+        run: unzip -q LiteOffice-stage1.zip
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Prepare signing key
+        run: |
+          keytool -genkeypair -keystore "$RUNNER_TEMP/release.jks" -alias lite -keyalg RSA -keysize 2048 \
+            -validity 10000 -storepass liteoffice -keypass liteoffice -dname "CN=LiteOffice"
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          echo "KEYSTORE_PASSWORD=liteoffice" >> "$GITHUB_ENV"
+          echo "KEY_ALIAS=lite" >> "$GITHUB_ENV"
+          echo "KEY_PASSWORD=liteoffice" >> "$GITHUB_ENV"
+
+      - name: Build release APK
+        working-directory: LiteOffice
+        run: gradle :app:assembleRelease --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LiteOffice-apk
+          path: LiteOffice/app/build/outputs/apk/release/*.apk
