@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="轻办公 LiteOffice：低占用、小体积的 Android 办公与阅读应用。阅读 PDF、EPUB、TXT，浏览 Word、Excel、PPT 文件，深色模式，完全离线。">
+<title>轻办公 LiteOffice · 轻量的 Android 办公与阅读应用</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B2233'/%3E%3Cpath d='M20 14h16l12 12v22a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2z' fill='%23F2F5FB'/%3E%3Cpath d='M36 14l12 12H38a2 2 0 0 1-2-2z' fill='%238FB0FF'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0E1117;--s1:#151A24;--s2:#1D2331;--bd:rgba(255,255,255,.08);--tx:#EAEEF6;--mu:#97A0B4;--ac:#8FB0FF;--ac-ink:#0C1424;
+  --blue:#4A8BF5;--green:#2FB873;--orange:#F0803C;--red:#EF5A56;--purple:#9B7CF2;--grey:#7F8AA3;
+  --shadow:0 30px 70px rgba(0,0,0,.55);
+}
+@media (prefers-color-scheme:light){
+  :root{--bg:#F5F7FB;--s1:#FFFFFF;--s2:#EBEFF7;--bd:rgba(20,30,60,.10);--tx:#151A26;--mu:#5F687D;--ac:#2F66E0;--ac-ink:#FFFFFF;--shadow:0 30px 70px rgba(40,60,110,.22)}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.65 "PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+.strip{display:flex;height:6px}
+.strip i{flex:1}
+.strip i:nth-child(1){background:var(--blue)}.strip i:nth-child(2){background:var(--green)}.strip i:nth-child(3){background:var(--orange)}
+.strip i:nth-child(4){background:var(--red)}.strip i:nth-child(5){background:var(--purple)}.strip i:nth-child(6){background:var(--grey)}
+
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:.3px}
+.brand svg{width:28px;height:28px}
+nav{display:flex;gap:26px;font-size:14.5px;color:var(--mu)}
+nav a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 26px;border-radius:15px;font-weight:650;font-size:16px;border:1px solid var(--bd);background:var(--s1);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ac);color:var(--ac-ink);border-color:transparent}
+.btn.sm{height:38px;padding:0 16px;font-size:14px;border-radius:12px}
+
+.hero{padding:72px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13.5px;color:var(--mu);padding:6px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--s1)}
+.eyebrow b{width:8px;height:8px;border-radius:50%;background:var(--green)}
+h1{font-size:clamp(38px,6.2vw,64px);line-height:1.12;letter-spacing:.5px;font-weight:800;margin:20px 0 18px}
+h1 em{font-style:normal;color:var(--ac)}
+.lead{font-size:18px;color:var(--mu);max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.meta{margin-top:14px;font-size:13.5px;color:var(--mu);min-height:22px}
+
+/* 手机示意 */
+.phone-w{display:grid;place-items:center}
+.phone{width:min(300px,78vw);aspect-ratio:9/18.5;border-radius:42px;background:#10131A;border:9px solid #262C3B;box-shadow:var(--shadow);position:relative;overflow:hidden;color:#E9EDF5}
+.phone .scr{position:absolute;inset:0;padding:38px 16px 0}
+.phone .nt{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:78px;height:20px;border-radius:12px;background:#000}
+.phone h4{font-size:24px;font-weight:700;margin-bottom:3px}
+.phone small{display:block;font-size:11px;color:#8D96AA}
+.phone .chips{display:flex;gap:6px;margin:12px 0 14px;font-size:10.5px}
+.phone .chips span{padding:5px 11px;border-radius:99px;background:#171B25;color:#8D96AA;border:1px solid rgba(255,255,255,.07)}
+.phone .chips span:first-child{background:#E9EDF5;color:#10131A;font-weight:600}
+.phone .g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 9px}
+.bk i{display:block;aspect-ratio:3/4;border-radius:3px 7px 7px 3px;position:relative;overflow:hidden;background:var(--c);box-shadow:0 5px 10px rgba(0,0,0,.35)}
+.bk i::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(0,0,0,.3))}
+.bk i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:rgba(0,0,0,.22)}
+.bk b{position:absolute;left:11px;top:7px;font-size:12px;font-weight:800;color:rgba(255,255,255,.95);z-index:1}
+.bk u{display:block;text-decoration:none;font-size:9.5px;margin-top:5px;color:#C9CFDC;line-height:1.3}
+.phone .fn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:84%;height:46px;border-radius:18px;background:rgba(31,36,49,.9);border:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(4,1fr);align-items:center;text-align:center;font-size:9.5px;color:#8D96AA}
+.phone .fn span.on{color:#8FB0FF;font-weight:600}
+
+section{padding:76px 0}
+.sec-h{max-width:34em;margin-bottom:38px}
+.sec-h h2{font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:.3px;font-weight:800}
+.sec-h p{color:var(--mu);margin-top:12px;font-size:17px}
+
+/* 格式清单 */
+.fmts{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.fmt{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:16px 16px 14px;position:relative;overflow:hidden}
+.fmt::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.fmt b{display:block;font-size:19px;color:var(--c);margin-top:6px}
+.fmt span{display:block;font-size:12.5px;color:var(--mu);margin-top:4px;line-height:1.5}
+.fmt em{display:inline-block;margin-top:10px;font-style:normal;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--s2);color:var(--mu)}
+.fmt em.ok{color:var(--green)}
+
+/* 特点 */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.f{padding:24px 0 24px 20px;border-top:1px solid var(--bd);position:relative}
+.f::before{content:"";position:absolute;left:0;top:28px;bottom:28px;width:4px;border-radius:2px;background:var(--c)}
+.f h3{font-size:19px;margin-bottom:6px}
+.f p{color:var(--mu);font-size:15.5px}
+
+/* 裁边示意 */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:24px;padding:26px;display:grid;gap:18px}
+.card h3{font-size:18px}.card p{color:var(--mu);font-size:15px}
+.pgs{display:flex;gap:18px;justify-content:center;align-items:flex-end}
+.pg{width:98px;aspect-ratio:3/4.2;background:#fff;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.25);position:relative;overflow:hidden}
+.pg .tx{position:absolute;inset:18% 16%;background:repeating-linear-gradient(#cfd5e1 0 3px,transparent 3px 8px)}
+.pg.crop .tx{inset:6% 6%}
+.pg.crop{width:98px}
+.lbl{font-size:12.5px;color:var(--mu);text-align:center;margin-top:8px}
+.reflow{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.mini{aspect-ratio:3/4.2;border-radius:10px;padding:12px;background:#fff;position:relative;overflow:hidden}
+.mini i{display:block;height:3px;border-radius:2px;background:#cfd5e1;margin-bottom:5px}
+.mini.rf{background:var(--s2);padding:14px}
+.mini.rf i{height:4px;background:var(--mu);opacity:.55;margin-bottom:8px}
+.mini.rf i:nth-child(4n){width:60%}
+
+/* 路线 */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.st{background:var(--s1);border:1px solid var(--bd);border-radius:20px;padding:20px}
+.st .n{font-size:13px;color:var(--mu)}
+.st h3{font-size:18px;margin:6px 0 8px}
+.st p{font-size:14.5px;color:var(--mu)}
+.st .tag{display:inline-block;margin-top:12px;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--s2);color:var(--mu)}
+.st.done .tag{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green)}
+.st.now{border-color:var(--ac)}.st.now .tag{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
+
+/* 安装 */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+.step{background:var(--s1);border:1px solid var(--bd);border-radius:20px;padding:22px 22px 20px;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--ac);color:var(--ac-ink);font-weight:800;margin-bottom:12px}
+.step h3{font-size:17px;margin-bottom:6px}.step p{color:var(--mu);font-size:15px}
+.dl-box{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+footer{border-top:1px solid var(--bd);padding:34px 0 46px;color:var(--mu);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a:hover{color:var(--tx)}
+
+@media (max-width:900px){
+  .hero{padding-top:44px}.hero .wrap{grid-template-columns:1fr}.phone-w{order:2}
+  .fmts{grid-template-columns:repeat(3,1fr)}.feat,.demo,.steps{grid-template-columns:1fr}.road{grid-template-columns:1fr 1fr}
+  nav{display:none}section{padding:56px 0}
+}
+@media (max-width:520px){.fmts{grid-template-columns:repeat(2,1fr)}.road{grid-template-columns:1fr}.btn{width:100%}.cta .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="strip"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1B2233"/><path d="M20 14h16l12 12v22a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2z" fill="#F2F5FB"/><path d="M36 14l12 12H38a2 2 0 0 1-2-2z" fill="#8FB0FF"/><path d="M24 32h16M24 38h16M24 44h10" stroke="#4C7DEB" stroke-width="3" stroke-linecap="round"/></svg>轻办公</a>
+    <nav><a href="#formats">支持格式</a><a href="#why">特点</a><a href="#reading">手机阅读</a><a href="#roadmap">路线</a><a href="#install">安装</a></nav>
+    <a class="btn pri sm" href="https://github.com/wang01116/MiniOffice/releases/latest" data-dl>下载</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow"><b></b>完全离线 · 没有联网权限</span>
+    <h1>办公与阅读，<br>一个<em>轻量</em>应用。</h1>
+    <p class="lead">阅读 PDF、EPUB、TXT，管理手机里的 Word、Excel、PPT 文件。深色模式、悬浮导航、横竖屏都顺手，安装包小，占用低。</p>
+    <div class="cta">
+      <a class="btn pri" id="dl" href="https://github.com/wang01116/MiniOffice/releases/latest">下载 Android 版</a>
+      <a class="btn" href="https://github.com/wang01116/MiniOffice">查看项目</a>
+    </div>
+    <p class="meta" id="meta">正在获取最新版本…</p>
+  </div>
+  <div class="phone-w">
+    <div class="phone" aria-hidden="true">
+      <div class="nt"></div>
+      <div class="scr">
+        <h4>书架</h4><small>6 本 · 2 个分类</small>
+        <div class="chips"><span>全部</span><span>小说</span><span>工作文档</span></div>
+        <div class="g">
+          <div class="bk"><i style="--c:#9B7CF2"><b>EPUB</b></i><u>三体</u></div>
+          <div class="bk"><i style="--c:#EF5A56"><b>PDF</b></i><u>合同模板</u></div>
+          <div class="bk"><i style="--c:#7F8AA3"><b>TXT</b></i><u>小王子</u></div>
+          <div class="bk"><i style="--c:#9B7CF2"><b>EPUB</b></i><u>活着</u></div>
+          <div class="bk"><i style="--c:#EF5A56"><b>PDF</b></i><u>历史选读</u></div>
+          <div class="bk"><i style="--c:#7F8AA3"><b>MD</b></i><u>读书笔记</u></div>
+        </div>
+        <div class="fn"><span>首页</span><span class="on">书架</span><span>文件</span><span>设置</span></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<section id="formats"><div class="wrap">
+  <div class="sec-h"><h2>常见办公与阅读格式，一次认全</h2><p>扫描手机里的文件，按类型、目录分类浏览；列表和网格两种视图随时切换。</p></div>
+  <div class="fmts">
+    <div class="fmt" style="--c:var(--blue)"><b>文档</b><span>docx · doc</span><em>阶段 3</em></div>
+    <div class="fmt" style="--c:var(--green)"><b>表格</b><span>xlsx · xls · csv</span><em>阶段 3</em></div>
+    <div class="fmt" style="--c:var(--orange)"><b>演示</b><span>pptx · ppt</span><em>阶段 4</em></div>
+    <div class="fmt" style="--c:var(--red)"><b>PDF</b><span>原版面、自动裁边、文字重排</span><em class="ok">已支持</em></div>
+    <div class="fmt" style="--c:var(--purple)"><b>电子书</b><span>EPUB，目录与阅读进度</span><em class="ok">已支持</em></div>
+    <div class="fmt" style="--c:var(--grey)"><b>文本</b><span>txt · md，可编辑保存</span><em class="ok">已支持</em></div>
+  </div>
+</div></section>
+
+<section id="why" style="padding-top:20px"><div class="wrap">
+  <div class="sec-h"><h2>为什么做得这么轻</h2><p>没有账号，没有广告，没有云端。把手机上的文件打开、读好，就是全部。</p></div>
+  <div class="feat">
+    <div class="f" style="--c:var(--blue)"><h3>占用低，包体积小</h3><p>原生外壳加本地页面，不依赖大型办公套件。PDF 按需渲染，用完即释放。</p></div>
+    <div class="f" style="--c:var(--green)"><h3>设为默认打开方式</h3><p>已注册 Word、Excel、PPT、PDF、EPUB、TXT 等格式。在文件管理器或聊天软件里点开文件，直接用轻办公。</p></div>
+    <div class="f" style="--c:var(--orange)"><h3>深色模式与悬浮导航</h3><p>深色、浅色、跟随系统三种主题。底部悬浮导航单手好按，键盘弹出时自动收起，横屏自动重新排版。</p></div>
+    <div class="f" style="--c:var(--purple)"><h3>书架与分类</h3><p>把常读的书加入书架，自建分类文件夹，封面和阅读进度一目了然。支持网格和列表两种展示。</p></div>
+    <div class="f" style="--c:var(--red)"><h3>完全离线，隐私友好</h3><p>应用没有联网权限，文件只在本机处理，不会向任何地方发送数据。</p></div>
+    <div class="f" style="--c:var(--grey)"><h3>一键清理缓存</h3><p>临时文件、分享副本和封面缩略图随时清理，不影响书架、阅读进度和设置。</p></div>
+  </div>
+</div></section>
+
+<section id="reading" style="padding-top:20px"><div class="wrap">
+  <div class="sec-h"><h2>为手机屏幕重新设计的阅读方式</h2><p>PDF 原本是为纸张排版的。在手机上，你可以让它适应屏幕，而不是不停地缩放和拖动。</p></div>
+  <div class="demo">
+    <div class="card">
+      <h3>自动裁边</h3>
+      <p>自动识别并去掉页面四周的空白，让正文铺满屏幕宽度，字更大，不用放大就能读。</p>
+      <div class="pgs"><div><div class="pg"><div class="tx"></div></div><div class="lbl">原版面</div></div><div><div class="pg crop"><div class="tx"></div></div><div class="lbl">自动裁边</div></div></div>
+    </div>
+    <div class="card">
+      <h3>文字重排</h3>
+      <p>把 PDF 里的文字提取出来，按手机宽度自动换行，像读电子书一样调字号、行距、背景和字体。</p>
+      <div class="reflow">
+        <div><div class="mini"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lbl">原版面</div></div>
+        <div><div class="mini rf"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lbl">文字重排</div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="roadmap" style="padding-top:20px"><div class="wrap">
+  <div class="sec-h"><h2>开发路线</h2><p>每个阶段都能独立安装使用，一步步把办公功能补齐。</p></div>
+  <div class="road">
+    <div class="st done"><div class="n">阶段 1</div><h3>框架与文件管理</h3><p>文件扫描、书架分类、默认打开方式、深色主题、文本阅读与编辑。</p><span class="tag">已完成</span></div>
+    <div class="st now"><div class="n">阶段 2</div><h3>PDF 与 EPUB</h3><p>PDF 原版面、自动裁边、文字重排、夜间反色；EPUB 目录与进度；封面缩略图。</p><span class="tag">当前版本</span></div>
+    <div class="st"><div class="n">阶段 3</div><h3>Word 与 Excel</h3><p>docx、xlsx、xls 的打开、简单编辑、保存，以及格式转换。</p><span class="tag">开发中</span></div>
+    <div class="st"><div class="n">阶段 4</div><h3>PowerPoint</h3><p>pptx 简单编辑；老格式 doc、ppt 只读并转换为新格式。</p><span class="tag">计划中</span></div>
+  </div>
+</div></section>
+
+<section id="install" style="padding-top:20px"><div class="wrap">
+  <div class="sec-h"><h2>三步开始使用</h2></div>
+  <div class="steps">
+    <div class="step"><h3>下载并安装</h3><p>点击下载按钮获得 APK，在手机上允许“安装未知来源应用”后安装。</p></div>
+    <div class="step"><h3>授予文件访问</h3><p>首次打开按提示授予“所有文件访问”，应用会自动识别手机里的文档和电子书。</p></div>
+    <div class="step"><h3>设为默认打开方式</h3><p>在应用的“设置”里点“打开设置”，或到系统“默认应用”中选择轻办公。</p></div>
+  </div>
+  <div class="dl-box">
+    <a class="btn pri" href="https://github.com/wang01116/MiniOffice/releases/latest" data-dl>下载最新版本</a>
+    <a class="btn" href="https://github.com/wang01116/MiniOffice/releases">全部版本</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>轻办公 LiteOffice · Made by Wangcy</span><span><a href="https://github.com/wang01116/MiniOffice">GitHub</a> · <a href="https://github.com/wang01116/MiniOffice/releases">版本发布</a></span></div></footer>
+
+<script>
+(()=>{
+  const repo='wang01116/MiniOffice',dl=document.getElementById('dl'),meta=document.getElementById('meta');
+  const fmt=b=>b<1048576?Math.round(b/1024)+' KB':(b/1048576).toFixed(1)+' MB';
+  fetch('https://api.github.com/repos/'+repo+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
+    .then(r=>{if(!r.ok)throw 0;return r.json()})
+    .then(j=>{
+      const a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name));
+      if(!a)throw 0;
+      document.querySelectorAll('[data-dl]').forEach(e=>e.href=a.browser_download_url);
+      dl.href=a.browser_download_url;dl.textContent='下载 Android 版 · '+fmt(a.size);
+      const d=new Date(j.published_at);
+      meta.textContent='最新版本 '+j.tag_name+' · '+d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日发布 · 需要 Android 8.0 及以上';
+    })
+    .catch(()=>{meta.textContent='需要 Android 8.0 及以上 · 点击按钮前往下载页面'});
+})();
+</script>
+</body>
+</html>
