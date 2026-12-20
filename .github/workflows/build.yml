@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - 'LiteOffice-*.zip'
+      - '.github/workflows/**'
 
 permissions:
   contents: write
@@ -14,8 +17,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip project
-        run: unzip -q LiteOffice-stage1.zip
+      - name: Unzip project (newest LiteOffice-*.zip)
+        run: |
+          ZIP=$(ls LiteOffice-*.zip | sort -V | tail -1)
+          echo "Using $ZIP"
+          unzip -q "$ZIP"
 
       - uses: actions/setup-java@v4
         with:
@@ -24,7 +30,6 @@ jobs:
 
       - name: Prepare Android SDK
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" || true
 
@@ -33,13 +38,25 @@ jobs:
           gradle-version: '8.7'
 
       - name: Prepare signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.KEY_ALIAS }}
+          K_PASS: ${{ secrets.KEY_PASSWORD }}
         run: |
-          keytool -genkeypair -keystore "$RUNNER_TEMP/release.jks" -alias lite -keyalg RSA -keysize 2048 \
-            -validity 10000 -storepass liteoffice -keypass liteoffice -dname "CN=LiteOffice"
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "KEYSTORE_PASSWORD=$KS_PASS" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=$KS_ALIAS" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$K_PASS" >> "$GITHUB_ENV"
+          else
+            keytool -genkeypair -keystore "$RUNNER_TEMP/release.jks" -alias lite -keyalg RSA -keysize 2048 \
+              -validity 10000 -storepass liteoffice -keypass liteoffice -dname "CN=LiteOffice"
+            echo "KEYSTORE_PASSWORD=liteoffice" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=lite" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=liteoffice" >> "$GITHUB_ENV"
+          fi
           echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
-          echo "KEYSTORE_PASSWORD=liteoffice" >> "$GITHUB_ENV"
-          echo "KEY_ALIAS=lite" >> "$GITHUB_ENV"
-          echo "KEY_PASSWORD=liteoffice" >> "$GITHUB_ENV"
 
       - name: Build release APK
         working-directory: LiteOffice
@@ -53,6 +70,9 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.${{ github.run_number }}
-          name: 轻办公 v0.1.${{ github.run_number }}
+          tag_name: v0.2.${{ github.run_number }}
+          name: 轻办公 v0.2.${{ github.run_number }}
+          body: |
+            阶段 2：PDF（原版面 / 自动裁边 / 文字重排）、EPUB 阅读，列表与网格视图，清理缓存。
+            安装前请先卸载旧版（未配置固定签名时每次构建的签名不同）。
           files: LiteOffice/app/build/outputs/apk/release/*.apk
