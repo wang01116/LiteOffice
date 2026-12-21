@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="description" content="轻办公 LiteOffice：低占用、小体积的 Android 办公与阅读应用。阅读 PDF、EPUB、TXT，浏览 Word、Excel、PPT 文件，深色模式，完全离线。">
+<meta name="description" content="轻办公 LiteOffice：低占用、小体积的 Android 办公与阅读应用。阅读 PDF、EPUB、TXT，浏览 Word、Excel、PPT 文件，深色模式，文件只在本机处理。">
 <title>轻办公 LiteOffice · 轻量的 Android 办公与阅读应用</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B2233'/%3E%3Cpath d='M20 14h16l12 12v22a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2z' fill='%23F2F5FB'/%3E%3Cpath d='M36 14l12 12H38a2 2 0 0 1-2-2z' fill='%238FB0FF'/%3E%3C/svg%3E">
 <style>
@@ -139,19 +139,19 @@ footer a:hover{color:var(--tx)}
   <div class="wrap">
     <a class="brand" href="#top"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1B2233"/><path d="M20 14h16l12 12v22a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2z" fill="#F2F5FB"/><path d="M36 14l12 12H38a2 2 0 0 1-2-2z" fill="#8FB0FF"/><path d="M24 32h16M24 38h16M24 44h10" stroke="#4C7DEB" stroke-width="3" stroke-linecap="round"/></svg>轻办公</a>
     <nav><a href="#formats">支持格式</a><a href="#why">特点</a><a href="#reading">手机阅读</a><a href="#roadmap">路线</a><a href="#install">安装</a></nav>
-    <a class="btn pri sm" href="https://github.com/wang01116/MiniOffice/releases/latest" data-dl>下载</a>
+    <a class="btn pri sm" href="https://github.com/wang01116/LiteOffice/releases/latest" data-dl>下载</a>
   </div>
 </header>
 
 <main id="top">
 <div class="hero"><div class="wrap">
   <div>
-    <span class="eyebrow"><b></b>完全离线 · 没有联网权限</span>
+    <span class="eyebrow"><b></b>文件只在本机处理 · 不上传</span>
     <h1>办公与阅读，<br>一个<em>轻量</em>应用。</h1>
     <p class="lead">阅读 PDF、EPUB、TXT，管理手机里的 Word、Excel、PPT 文件。深色模式、悬浮导航、横竖屏都顺手，安装包小，占用低。</p>
     <div class="cta">
-      <a class="btn pri" id="dl" href="https://github.com/wang01116/MiniOffice/releases/latest">下载 Android 版</a>
-      <a class="btn" href="https://github.com/wang01116/MiniOffice">查看项目</a>
+      <a class="btn pri" id="dl" href="https://github.com/wang01116/LiteOffice/releases/latest">下载 Android 版</a>
+      <a class="btn" href="https://github.com/wang01116/LiteOffice">查看项目</a>
     </div>
     <p class="meta" id="meta">正在获取最新版本…</p>
   </div>
@@ -181,9 +181,9 @@ footer a:hover{color:var(--tx)}
     <div class="fmt" style="--c:var(--blue)"><b>文档</b><span>docx · doc</span><em>阶段 3</em></div>
     <div class="fmt" style="--c:var(--green)"><b>表格</b><span>xlsx · xls · csv</span><em>阶段 3</em></div>
     <div class="fmt" style="--c:var(--orange)"><b>演示</b><span>pptx · ppt</span><em>阶段 4</em></div>
-    <div class="fmt" style="--c:var(--red)"><b>PDF</b><span>原版面、自动裁边、文字重排</span><em class="ok">已支持</em></div>
-    <div class="fmt" style="--c:var(--purple)"><b>电子书</b><span>EPUB，目录与阅读进度</span><em class="ok">已支持</em></div>
-    <div class="fmt" style="--c:var(--grey)"><b>文本</b><span>txt · md，可编辑保存</span><em class="ok">已支持</em></div>
+    <div class="fmt" style="--c:var(--red)"><b>PDF</b><span>原版面、自动裁边、文字重排，打不开时自动换系统渲染</span><em class="ok">已支持</em></div>
+    <div class="fmt" style="--c:var(--purple)"><b>电子书</b><span>EPUB，目录、封面、阅读进度</span><em class="ok">已支持</em></div>
+    <div class="fmt" style="--c:var(--grey)"><b>文本</b><span>txt · md，可编辑保存，自动识别编码</span><em class="ok">已支持</em></div>
   </div>
 </div></section>
 
@@ -192,10 +192,10 @@ footer a:hover{color:var(--tx)}
   <div class="feat">
     <div class="f" style="--c:var(--blue)"><h3>占用低，包体积小</h3><p>原生外壳加本地页面，不依赖大型办公套件。PDF 按需渲染，用完即释放。</p></div>
     <div class="f" style="--c:var(--green)"><h3>设为默认打开方式</h3><p>已注册 Word、Excel、PPT、PDF、EPUB、TXT 等格式。在文件管理器或聊天软件里点开文件，直接用轻办公。</p></div>
-    <div class="f" style="--c:var(--orange)"><h3>深色模式与悬浮导航</h3><p>深色、浅色、跟随系统三种主题。底部悬浮导航单手好按，键盘弹出时自动收起，横屏自动重新排版。</p></div>
-    <div class="f" style="--c:var(--purple)"><h3>书架与分类</h3><p>把常读的书加入书架，自建分类文件夹，封面和阅读进度一目了然。支持网格和列表两种展示。</p></div>
-    <div class="f" style="--c:var(--red)"><h3>完全离线，隐私友好</h3><p>应用没有联网权限，文件只在本机处理，不会向任何地方发送数据。</p></div>
-    <div class="f" style="--c:var(--grey)"><h3>一键清理缓存</h3><p>临时文件、分享副本和封面缩略图随时清理，不影响书架、阅读进度和设置。</p></div>
+    <div class="f" style="--c:var(--orange)"><h3>深色模式与自选配色</h3><p>深色、浅色、跟随系统；自选主题色，阅读背景和文字颜色也能自定义。悬浮导航单手好按，横屏自动重排。</p></div>
+    <div class="f" style="--c:var(--purple)"><h3>书架与封面自动识别</h3><p>不用先打开书，EPUB 和 PDF 的封面会在后台识别。分类文件夹、阅读进度、网格与列表视图随时切换。</p></div>
+    <div class="f" style="--c:var(--red)"><h3>三种翻页，书签与标注</h3><p>上下滚动、横向滑动、仿真翻页。给书加书签，选中文字高亮、写笔记，随时回看。</p></div>
+    <div class="f" style="--c:var(--grey)"><h3>隐私友好</h3><p>文件只在本机处理，不上传。联网只用于检查更新，读取 GitHub 上公开的版本信息，可在设置里关闭自动检查。</p></div>
   </div>
 </div></section>
 
@@ -215,6 +215,10 @@ footer a:hover{color:var(--tx)}
         <div><div class="mini rf"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lbl">文字重排</div></div>
       </div>
     </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>翻页、书签与标注</h3>
+      <p>EPUB 和 TXT 支持上下滚动、横向滑动和仿真翻页：点屏幕左右两侧翻页，点中间呼出工具栏，也可以直接拖动。书签一键添加；长按选中文字，可以选四种颜色高亮，并附上笔记，之后在“书签与标注”里集中查看和跳转。</p>
+    </div>
   </div>
 </div></section>
 
@@ -222,8 +226,8 @@ footer a:hover{color:var(--tx)}
   <div class="sec-h"><h2>开发路线</h2><p>每个阶段都能独立安装使用，一步步把办公功能补齐。</p></div>
   <div class="road">
     <div class="st done"><div class="n">阶段 1</div><h3>框架与文件管理</h3><p>文件扫描、书架分类、默认打开方式、深色主题、文本阅读与编辑。</p><span class="tag">已完成</span></div>
-    <div class="st now"><div class="n">阶段 2</div><h3>PDF 与 EPUB</h3><p>PDF 原版面、自动裁边、文字重排、夜间反色；EPUB 目录与进度；封面缩略图。</p><span class="tag">当前版本</span></div>
-    <div class="st"><div class="n">阶段 3</div><h3>Word 与 Excel</h3><p>docx、xlsx、xls 的打开、简单编辑、保存，以及格式转换。</p><span class="tag">开发中</span></div>
+    <div class="st now"><div class="n">阶段 2</div><h3>PDF 与 EPUB</h3><p>PDF 原版面、自动裁边、文字重排；EPUB 目录与进度；翻页模式、书签与标注、封面识别、检查更新。</p><span class="tag">当前版本</span></div>
+    <div class="st"><div class="n">阶段 3</div><h3>Word 与 Excel</h3><p>docx、xlsx、xls 的打开、简单编辑、保存，以及格式转换。</p><span class="tag">下一步</span></div>
     <div class="st"><div class="n">阶段 4</div><h3>PowerPoint</h3><p>pptx 简单编辑；老格式 doc、ppt 只读并转换为新格式。</p><span class="tag">计划中</span></div>
   </div>
 </div></section>
@@ -236,17 +240,18 @@ footer a:hover{color:var(--tx)}
     <div class="step"><h3>设为默认打开方式</h3><p>在应用的“设置”里点“打开设置”，或到系统“默认应用”中选择轻办公。</p></div>
   </div>
   <div class="dl-box">
-    <a class="btn pri" href="https://github.com/wang01116/MiniOffice/releases/latest" data-dl>下载最新版本</a>
-    <a class="btn" href="https://github.com/wang01116/MiniOffice/releases">全部版本</a>
+    <a class="btn pri" href="https://github.com/wang01116/LiteOffice/releases/latest" data-dl>下载最新版本</a>
+    <a class="btn" href="https://github.com/wang01116/LiteOffice/releases">全部版本</a>
   </div>
+  <p class="meta" style="margin-top:14px">以后更新：打开应用，进入“设置 → 检查更新”。</p>
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>轻办公 LiteOffice · Made by Wangcy</span><span><a href="https://github.com/wang01116/MiniOffice">GitHub</a> · <a href="https://github.com/wang01116/MiniOffice/releases">版本发布</a></span></div></footer>
+<footer><div class="wrap"><span>轻办公 LiteOffice · Made by Wangcy</span><span><a href="https://github.com/wang01116/LiteOffice">GitHub</a> · <a href="https://github.com/wang01116/LiteOffice/releases">版本发布</a></span></div></footer>
 
 <script>
 (()=>{
-  const repo='wang01116/MiniOffice',dl=document.getElementById('dl'),meta=document.getElementById('meta');
+  const repo='wang01116/LiteOffice',dl=document.getElementById('dl'),meta=document.getElementById('meta');
   const fmt=b=>b<1048576?Math.round(b/1024)+' KB':(b/1048576).toFixed(1)+' MB';
   fetch('https://api.github.com/repos/'+repo+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
     .then(r=>{if(!r.ok)throw 0;return r.json()})
