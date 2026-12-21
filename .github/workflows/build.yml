@@ -16,10 +16,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Unzip project (newest LiteOffice-*.zip)
+      - name: Unzip project (most recently uploaded LiteOffice-*.zip)
         run: |
-          ZIP=$(ls LiteOffice-*.zip | sort -V | tail -1)
+          ZIP=$(for z in LiteOffice-*.zip; do echo "$(git log -1 --format=%ct -- "$z") $z"; done | sort -n | tail -1 | cut -d' ' -f2-)
           echo "Using $ZIP"
           unzip -q "$ZIP"
 
@@ -50,6 +52,7 @@ jobs:
             echo "KEY_ALIAS=$KS_ALIAS" >> "$GITHUB_ENV"
             echo "KEY_PASSWORD=$K_PASS" >> "$GITHUB_ENV"
           else
+            echo "::warning::未配置固定签名 Secrets，本次使用临时签名；新版本将无法覆盖安装旧版。"
             keytool -genkeypair -keystore "$RUNNER_TEMP/release.jks" -alias lite -keyalg RSA -keysize 2048 \
               -validity 10000 -storepass liteoffice -keypass liteoffice -dname "CN=LiteOffice"
             echo "KEYSTORE_PASSWORD=liteoffice" >> "$GITHUB_ENV"
@@ -60,6 +63,8 @@ jobs:
 
       - name: Build release APK
         working-directory: LiteOffice
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
         run: gradle :app:assembleRelease --no-daemon --stacktrace
 
       - uses: actions/upload-artifact@v4
@@ -70,9 +75,9 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.2.${{ github.run_number }}
-          name: 轻办公 v0.2.${{ github.run_number }}
+          tag_name: v0.3.${{ github.run_number }}
+          name: 轻办公 v0.3.${{ github.run_number }}
           body: |
-            阶段 2：PDF（原版面 / 自动裁边 / 文字重排）、EPUB 阅读，列表与网格视图，清理缓存。
-            安装前请先卸载旧版（未配置固定签名时每次构建的签名不同）。
+            翻页模式（横向滑动 / 仿真翻页）、书签与文段标注、主题色与阅读配色、封面自动识别、检查更新；修复 PDF 打开、自动主题、EPUB 深色字体。
+            固定签名后可直接覆盖安装；首次换成固定签名的版本需要先卸载旧版一次。
           files: LiteOffice/app/build/outputs/apk/release/*.apk
